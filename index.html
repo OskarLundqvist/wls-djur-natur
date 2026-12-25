@@ -210,13 +210,13 @@ a.animal:hover { border-color: var(--wall); }
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <g id="a-ponny">
-      <path d="M41 72h38v40H41z" fill="#8a5631"/>
-      <path d="M45 42l3-18 11 13zM75 42l-3-18-11 13z" fill="#8a5631"/>
-      <ellipse cx="60" cy="60" rx="20" ry="27" fill="#9a6238"/>
-      <path d="M48 36q12-13 24 0-3 15-12 19-9-4-12-19z" fill="#3a2414"/>
-      <ellipse cx="60" cy="80" rx="15" ry="11" fill="#e6c9a4"/>
-      <circle cx="49" cy="61" r="3" fill="#1d130b"/><circle cx="71" cy="61" r="3" fill="#1d130b"/>
-      <circle cx="54" cy="81" r="2" fill="#7a5a3c"/><circle cx="66" cy="81" r="2" fill="#7a5a3c"/>
+      <path d="M41 72h38v40H41z" style="fill:var(--neck,#8a5631)"/>
+      <path d="M45 42l3-18 11 13zM75 42l-3-18-11 13z" style="fill:var(--neck,#8a5631)"/>
+      <ellipse cx="60" cy="60" rx="20" ry="27" style="fill:var(--coat,#9a6238)"/>
+      <path d="M48 36q12-13 24 0-3 15-12 19-9-4-12-19z" style="fill:var(--mane,#3a2414)"/>
+      <ellipse cx="60" cy="80" rx="15" ry="11" style="fill:var(--muzzle,#e6c9a4)"/>
+      <g style="stroke:var(--eye-ring,none)" stroke-width="1.500"><circle cx="49" cy="61" r="3" fill="#1d130b"/><circle cx="71" cy="61" r="3" fill="#1d130b"/></g>
+      <circle cx="54" cy="81" r="2" style="fill:var(--nostril,#7a5a3c)"/><circle cx="66" cy="81" r="2" style="fill:var(--nostril,#7a5a3c)"/>
     </g>
     <g id="a-get">
       <path d="M46 76h28v36H46z" fill="#efeae0"/>
@@ -398,11 +398,11 @@ a.animal:hover { border-color: var(--wall); }
   <div class="wrap sub-body">
     <p class="kicker">Individerna</p>
     <ul class="inds">
-        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-ponny"/></svg></div><div><h3>Astrid</h3><p>Presentation kommer snart.</p></div></li>
-        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-ponny"/></svg></div><div><h3>Megg</h3><p>Presentation kommer snart.</p></div></li>
-        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-ponny"/></svg></div><div><h3>Wille</h3><p>Presentation kommer snart.</p></div></li>
-        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-ponny"/></svg></div><div><h3>Costello</h3><p>Presentation kommer snart.</p></div></li>
-        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-ponny"/></svg></div><div><h3>Olle</h3><p>Presentation kommer snart.</p></div></li>
+        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true" style="--coat:#5e3d27;--neck:#523421;--mane:#1f140c;--muzzle:#8a6a4e;--nostril:#3a2414"><use href="#a-ponny"/></svg></div><div><h3>Astrid</h3><p class="meta">Westfalen · född 2007 · mörkbrun</p><p>Avelssto som har tävlat i hoppning upp till 1,45 m. Chefen i hagen som håller ihop flocken, och väldigt mysig när man väl lär känna henne.</p></div></li>
+        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true" style="--coat:#a39a8c;--neck:#958c7e;--mane:#2b2622;--muzzle:#5a534c;--nostril:#2b2622"><use href="#a-ponny"/></svg></div><div><h3>Megg</h3><p class="meta">Konik · född 2004 · musblack</p><p>Bodde tidigare på ridskola och är numera pensionär. Älskar barn och är gårdens mysigaste och hungrigaste invånare.</p></div></li>
+        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true" style="--coat:#313033;--neck:#29282b;--mane:#151416;--muzzle:#4d4a4c;--nostril:#151416;--eye-ring:#8d8a86"><use href="#a-ponny"/></svg></div><div><h3>Wille</h3><p class="meta">Minishetlandsponny · född 2013 · svart</p><p>Vår gullegris. Bor halva tiden i Skåne.</p></div></li>
+        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-ponny"/></svg></div><div><h3>Costello</h3><p class="meta">Född 2004 · brun</p><p>Pensionerad tävlingshäst som har gått internationella mästerskap i fälttävlan. Älskar att mysa med människor. Bor halva tiden i Skåne.</p></div></li>
+        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-ponny"/></svg></div><div><h3>Olle</h3><p class="meta">Född 2017 · brun</p><p>Tävlingshäst som bor hos Fredrik Jönsson och hoppar Grand Prix på 1,50 m.</p></div></li>
     </ul>
     <nav class="others" aria-label="Fler djur"><span>Fler djur:</span><a href="#getter">Getterna</a><a href="#kaniner">Kaninerna</a><a href="#far">Fåren</a><a href="#katter">Katterna</a></nav>
   </div>
