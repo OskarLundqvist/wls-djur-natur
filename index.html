@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WLs djur & natur</title>
+<meta name="claude:search" content="Webbsida för den lilla gården WLs djur & natur. Besökaren läser om gårdens djur och om vårens öppet hus med ponnyridning, klapphage och barnaktiviteter, samt praktisk information och kontakt. Varje djurart har en egen undersida med en kort text om varje individ. Sidan ser ut som en mörkgrå ladugårdsvägg med stalldörrar där djuren tittar ut. Gårdssida, bondgård, 4H-liknande besöksgård.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a dark grey barn wall with white-trimmed stable doors is the hero;
+   everything below is quiet, whitewashed paper with the grey reserved for trim. */
+:root {
+  --wall: #43484b;        /* mörkgrå vägg */
+  --wall-deep: #313538;   /* skuggad panel */
+  --trim: #fbf9f4;        /* knutvitt */
+  --paper: #f5f4f0;       /* sidans bakgrund */
+  --ink: #23201c;         /* text */
+  --muted: #655f56;       /* sekundär text */
+  --meadow: #4f7a3a;      /* ängsgrönt, accent */
+  --hay: #e9b949;         /* hö, liten accent */
+  --line: #dcd7cb;
+  --pic: #4f7a3a;         /* bakgrund bakom djurporträtt */
+  --card: #ffffff;
+  --display: "Grandstander", "Trebuchet MS", "Segoe UI", sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --wall: #3b4043; --wall-deep: #2a2d30; --trim: #efe9dc;
+    --paper: #18191a; --ink: #efeae0; --muted: #b0a898;
+    --meadow: #8fbf73; --hay: #e9b949; --line: #3a3b3c; --card: #242526; --pic: #3f6330;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --wall: #3b4043; --wall-deep: #2a2d30; --trim: #efe9dc;
+  --paper: #18191a; --ink: #efeae0; --muted: #b0a898;
+  --meadow: #8fbf73; --hay: #e9b949; --line: #3a3b3c; --card: #242526; --pic: #3f6330;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 1.0625rem; line-height: 1.6;
+}
+img, svg { max-width: 100%; }
+a { color: inherit; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--hay); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* Utkastrad */
+.draft {
+  background: var(--hay); color: #2a2205; font-size: .9rem; padding: 8px 0;
+}
+.draft b { font-weight: 700; }
+
+/* Ladugårdsväggen */
+.barn {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 46px, rgba(0,0,0,.16) 46px 48px),
+    linear-gradient(var(--wall), var(--wall-deep));
+  color: var(--trim);
+  border-top: 14px solid var(--trim);
+  position: relative;
+}
+.nav {
+  display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center;
+  justify-content: space-between; padding: 18px 0;
+}
+.sign {
+  font-family: var(--display); font-weight: 800; font-size: 1.05rem;
+  background: var(--trim); color: var(--wall-deep);
+  padding: 5px 14px 3px; border-radius: 3px; text-decoration: none;
+  box-shadow: 0 2px 0 rgba(0,0,0,.25);
+}
+.nav ul { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; margin: 0; padding: 0; }
+.nav ul a { text-decoration: none; font-weight: 700; font-size: .98rem; border-bottom: 2px solid transparent; }
+.nav ul a:hover { border-bottom-color: var(--hay); }
+
+.hero { display: grid; gap: 28px; padding: 26px 0 0; }
+.hero h1 { font-weight: 800; font-size: clamp(3rem, 10.5vw, 6.6rem); letter-spacing: -.02em; }
+.hero h1 span { display: block; }
+.hero h1 .amp { color: var(--hay); display: inline; }
+.hero .lead { max-width: 34em; font-size: 1.2rem; margin-top: 18px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.btn {
+  font-family: var(--display); font-weight: 700; text-decoration: none;
+  padding: 11px 20px 8px; border-radius: 4px; border: 2px solid var(--trim);
+}
+.btn.solid { background: var(--trim); color: var(--wall-deep); }
+.btn:hover { transform: translateY(-2px); }
+
+.doors {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(8px, 2.4vw, 26px); align-items: end; margin-top: 8px;
+}
+.door svg { display: block; width: 100%; height: auto; }
+.door .head { transform-origin: 60px 96px; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: transform .15s; }
+  .door .head { animation: peek .9s cubic-bezier(.2,.9,.3,1.2) both; }
+  .door:nth-child(2) .head { animation-delay: .12s; }
+  .door:nth-child(3) .head { animation-delay: .24s; }
+  .door:nth-child(4) .head { animation-delay: .36s; }
+  .door:nth-child(5) .head { animation-delay: .48s; }
+  .door:hover .head { animation: nod .5s ease; }
+}
+@keyframes peek { from { transform: translateY(34px); } to { transform: none; } }
+@keyframes nod { 50% { transform: rotate(-5deg) translateY(2px); } }
+.grass { height: 26px; background: var(--meadow);
+  -webkit-mask: radial-gradient(11px 14px at 50% 100%, #000 98%, transparent) 0 0 / 20px 14px repeat-x, linear-gradient(#000, #000) 0 13px / 100% 100% no-repeat;
+          mask: radial-gradient(11px 14px at 50% 100%, #000 98%, transparent) 0 0 / 20px 14px repeat-x, linear-gradient(#000, #000) 0 13px / 100% 100% no-repeat;
+  margin-top: -12px; position: relative;
+}
+
+/* Sektioner */
+section { padding: 64px 0; }
+.kicker { font-family: var(--display); font-weight: 700; color: var(--meadow); font-size: 1rem; }
+h2 { font-weight: 800; font-size: clamp(2rem, 5vw, 3rem); margin-top: 4px; }
+.intro { max-width: 38em; color: var(--muted); margin-top: 12px; }
+.example {
+  display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  border: 1.5px dashed var(--muted); color: var(--muted); padding: 1px 8px; border-radius: 99px; vertical-align: middle;
+}
+
+.animals { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 32px; padding: 0; list-style: none; }
+.animal {
+  display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 18px; align-items: center;
+  background: var(--card); border: 1px solid var(--line); border-left: 8px solid var(--wall);
+  padding: 16px 18px 16px 14px; border-radius: 4px;
+}
+.animal .pic { background: var(--pic); border-radius: 50%; aspect-ratio: 1; overflow: hidden; }
+.animal .pic svg { display: block; width: 100%; height: 100%; }
+.animal h3 { font-size: 1.35rem; font-weight: 700; }
+.animal p { color: var(--muted); font-size: .98rem; margin-top: 4px; }
+
+.open { background: var(--card); border-block: 1px solid var(--line); }
+.open-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; margin-top: 32px; align-items: start; }
+.acts { display: grid; gap: 22px; padding: 0; margin: 0; list-style: none; }
+.acts li { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 16px; }
+.acts .badge {
+  width: 54px; height: 54px; border-radius: 50%; background: var(--meadow); color: var(--paper);
+  display: grid; place-items: center;
+}
+.acts .badge svg { width: 30px; height: 30px; }
+.acts h3 { font-size: 1.35rem; font-weight: 700; }
+.acts p { color: var(--muted); margin-top: 2px; }
+.dates { background: var(--wall); color: var(--trim); border: 8px solid var(--trim); outline: 1px solid var(--line); padding: 22px 22px 18px; border-radius: 2px; }
+.dates h3 { font-size: 1.5rem; font-weight: 800; }
+.dates ol { list-style: none; margin: 14px 0 0; padding: 0; }
+.dates li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid rgba(255,255,255,.28); font-variant-numeric: tabular-nums; }
+.dates li b { font-family: var(--display); font-weight: 700; }
+.dates .note { font-size: .92rem; margin-top: 12px; opacity: .9; }
+
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 40px; margin-top: 32px; }
+.info-grid h3 { font-size: 1.2rem; font-weight: 700; padding-bottom: 6px; border-bottom: 3px solid var(--meadow); display: inline-block; }
+.info-grid p, .info-grid ul { color: var(--muted); margin: 10px 0 0; padding: 0; }
+.info-grid b { white-space: nowrap; }
+.info-grid ul { list-style: none; display: grid; gap: 6px; }
+.info-grid li::before { content: "•"; color: var(--wall); font-weight: 700; margin-right: 8px; }
+
+footer { background: var(--wall-deep); color: var(--trim); padding: 28px 0; border-top: 10px solid var(--trim); font-size: .95rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer b { font-family: var(--display); font-size: 1.1rem; }
+
+/* Undersidor per djurart */
+[hidden] { display: none !important; }
+.wall { background: repeating-linear-gradient(90deg, transparent 0 46px, rgba(0,0,0,.16) 46px 48px), var(--wall); color: var(--trim); }
+body.sub .barn { background: repeating-linear-gradient(90deg, transparent 0 46px, rgba(0,0,0,.16) 46px 48px), var(--wall); }
+.species { padding: 0; }
+.sub-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(96px, 20vw, 190px); gap: 24px; align-items: end; padding-top: 28px; }
+.sub-grid > div:first-child { padding-bottom: 36px; }
+.subhero h1 { font-weight: 800; font-size: clamp(2.600rem, 8vw, 5rem); letter-spacing: -.02em; margin-top: 14px; }
+.subhero .lead { max-width: 32em; font-size: 1.15rem; margin-top: 14px; }
+.back { font-family: var(--display); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--hay); }
+.sub-body { padding-top: 48px; padding-bottom: 64px; }
+.inds { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.ind { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 20px; align-items: start; background: var(--card); border: 1px solid var(--line); border-top: 8px solid var(--wall); padding: 20px; border-radius: 4px; }
+.ind .pic { background: var(--pic); border-radius: 50%; aspect-ratio: 1; overflow: hidden; }
+.ind .pic svg { display: block; width: 100%; height: 100%; }
+.ind h3 { font-size: 1.7rem; font-weight: 800; }
+.ind .meta { font-size: .9rem; font-weight: 700; color: var(--meadow); margin-top: 2px; }
+.ind p { color: var(--muted); margin-top: 8px; }
+.others { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--display); font-weight: 700; }
+.others span { color: var(--muted); }
+.others a { text-decoration: none; border-bottom: 2px solid var(--wall); }
+.animals li { display: grid; }
+a.animal { text-decoration: none; }
+a.animal:hover { border-color: var(--wall); }
+.more { display: inline-block; margin-top: 8px; font-family: var(--display); font-weight: 700; font-size: .95rem; color: var(--ink); border-bottom: 2px solid var(--wall); }
+.more::after { content: " →"; }
+@media (max-width: 480px) { .ind { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; padding: 16px; } }
+
+@media (max-width: 760px) {
+  .open-grid { grid-template-columns: minmax(0, 1fr); }
+  section { padding: 48px 0; }
+  .hero { padding-top: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Djurhuvuden som återanvänds i dörrar och kort -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="a-ponny">
+      <path d="M41 72h38v40H41z" fill="#8a5631"/>
+      <path d="M45 42l3-18 11 13zM75 42l-3-18-11 13z" fill="#8a5631"/>
+      <ellipse cx="60" cy="60" rx="20" ry="27" fill="#9a6238"/>
+      <path d="M48 36q12-13 24 0-3 15-12 19-9-4-12-19z" fill="#3a2414"/>
+      <ellipse cx="60" cy="80" rx="15" ry="11" fill="#e6c9a4"/>
+      <circle cx="49" cy="61" r="3" fill="#1d130b"/><circle cx="71" cy="61" r="3" fill="#1d130b"/>
+      <circle cx="54" cy="81" r="2" fill="#7a5a3c"/><circle cx="66" cy="81" r="2" fill="#7a5a3c"/>
+    </g>
+    <g id="a-get">
+      <path d="M46 76h28v36H46z" fill="#efeae0"/>
+      <path d="M50 44q-10-14-2-24 2 12 10 20zM70 44q10-14 2-24-2 12-10 20z" fill="#b9ae98"/>
+      <ellipse cx="36" cy="56" rx="11" ry="5" transform="rotate(-18 36 56)" fill="#e2dccd"/>
+      <ellipse cx="84" cy="56" rx="11" ry="5" transform="rotate(18 84 56)" fill="#e2dccd"/>
+      <path d="M43 56q0-18 17-18t17 18q0 22-9 30h-16q-9-8-9-30z" fill="#f7f3ea"/>
+      <path d="M54 86h12l-6 14z" fill="#d9d2c0"/>
+      <ellipse cx="60" cy="80" rx="8" ry="5" fill="#e7b3a6"/>
+      <rect x="46.500" y="58" width="7" height="4" rx="2" fill="#1d130b"/><rect x="66.500" y="58" width="7" height="4" rx="2" fill="#1d130b"/>
+    </g>
+    <g id="a-kanin">
+      <path d="M44 84h32v28H44z" fill="#a9a39a"/>
+      <ellipse cx="50" cy="38" rx="7" ry="22" transform="rotate(-8 50 38)" fill="#b7b1a8"/>
+      <ellipse cx="70" cy="38" rx="7" ry="22" transform="rotate(8 70 38)" fill="#b7b1a8"/>
+      <ellipse cx="50" cy="40" rx="3" ry="15" transform="rotate(-8 50 40)" fill="#e9b7ad"/>
+      <ellipse cx="70" cy="40" rx="3" ry="15" transform="rotate(8 70 40)" fill="#e9b7ad"/>
+      <ellipse cx="60" cy="72" rx="21" ry="18" fill="#bdb7ae"/>
+      <ellipse cx="60" cy="80" rx="10" ry="7" fill="#f1ede6"/>
+      <path d="M57 75h6l-3 4z" fill="#d9857a"/>
+      <circle cx="50" cy="68" r="3" fill="#1d130b"/><circle cx="70" cy="68" r="3" fill="#1d130b"/>
+    </g>
+    <g id="a-far">
+      <path d="M38 80h44v32H38z" fill="#f2eee4"/>
+      <g fill="#f7f4ec">
+        <circle cx="60" cy="40" r="13"/><circle cx="44" cy="46" r="12"/><circle cx="76" cy="46" r="12"/>
+        <circle cx="38" cy="62" r="11"/><circle cx="82" cy="62" r="11"/><circle cx="42" cy="78" r="11"/><circle cx="78" cy="78" r="11"/>
+      </g>
+      <ellipse cx="38" cy="58" rx="9" ry="4.500" transform="rotate(-20 38 58)" fill="#3b332c"/>
+      <ellipse cx="82" cy="58" rx="9" ry="4.500" transform="rotate(20 82 58)" fill="#3b332c"/>
+      <ellipse cx="60" cy="66" rx="16" ry="21" fill="#3b332c"/>
+      <circle cx="53" cy="62" r="2.800" fill="#fff"/><circle cx="67" cy="62" r="2.800" fill="#fff"/>
+      <path d="M56 78q4 3 8 0" stroke="#8d8073" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="a-hona">
+      <path d="M40 78q20-12 40 0v34H40z" fill="#f4efe4"/>
+      <g fill="#d2342a"><circle cx="52" cy="40" r="6"/><circle cx="60" cy="36" r="7"/><circle cx="68" cy="40" r="6"/></g>
+      <ellipse cx="60" cy="64" rx="19" ry="22" fill="#fbf8f0"/>
+      <ellipse cx="60" cy="84" rx="5" ry="8" fill="#d2342a"/>
+      <path d="M52 70h16l-8 11z" fill="#e9a824"/>
+      <circle cx="51" cy="61" r="3" fill="#1d130b"/><circle cx="69" cy="61" r="3" fill="#1d130b"/>
+    </g>
+    <!-- Stalldörr: vit karm, mörk öppning, halvdörr med kryss -->
+    <g id="door-top"><rect x="2" y="2" width="116" height="176" fill="#fbf9f4"/><rect x="11" y="11" width="98" height="92" fill="#15171a"/></g>
+    <g id="door-bottom">
+      <rect x="11" y="96" width="98" height="74" fill="#363a3d"/>
+      <path d="M11 96h98v74H11zM11 96l98 74M109 96L11 170" fill="none" stroke="#fbf9f4" stroke-width="7"/>
+      <rect x="2" y="2" width="116" height="176" fill="none" stroke="#fbf9f4" stroke-width="9"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="draft"><div class="wrap"><b>Utkast.</b> Djurens beskrivningar, datum och kontaktuppgifter är exempel som ni byter mot era egna.</div></div>
+
+<header class="barn" id="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Huvudmeny">
+      <a class="sign" href="#top">WLs djur &amp; natur</a>
+      <ul>
+        <li><a href="#djuren">Våra djur</a></li>
+        <li><a href="#oppet-hus">Öppet hus</a></li>
+        <li><a href="#praktiskt">Hitta hit</a></li>
+      </ul>
+    </nav>
+    <div class="hero" id="hero">
+      <div>
+        <h1><span>WLs djur</span><span><span class="amp">&amp;</span> natur</span></h1>
+        <p class="lead">En liten gård där djuren har namn och tid för en klapp. I vår öppnar vi grindarna några dagar med ponnyridning, klapphage och pyssel för barnen.</p>
+        <div class="cta">
+          <a class="btn solid" href="#oppet-hus">Se vårens öppet hus</a>
+          <a class="btn" href="#djuren">Träffa djuren</a>
+        </div>
+      </div>
+      <div class="doors" role="img" aria-label="Fem stalldörrar där en ponny, en get, en kanin, ett får och en höna tittar ut">
+        <div class="door"><svg viewBox="0 0 120 180"><use href="#door-top"/><g class="head"><use href="#a-ponny"/></g><use href="#door-bottom"/></svg></div>
+        <div class="door"><svg viewBox="0 0 120 180"><use href="#door-top"/><g class="head"><use href="#a-get"/></g><use href="#door-bottom"/></svg></div>
+        <div class="door"><svg viewBox="0 0 120 180"><use href="#door-top"/><g class="head"><use href="#a-kanin"/></g><use href="#door-bottom"/></svg></div>
+        <div class="door"><svg viewBox="0 0 120 180"><use href="#door-top"/><g class="head"><use href="#a-far"/></g><use href="#door-bottom"/></svg></div>
+        <div class="door"><svg viewBox="0 0 120 180"><use href="#door-top"/><g class="head"><use href="#a-hona"/></g><use href="#door-bottom"/></svg></div>
+      </div>
+    </div>
+  </div>
+  <div class="grass" id="hero-grass" aria-hidden="true"></div>
+</header>
+
+<main id="home">
+  <section id="djuren">
+    <div class="wrap">
+      <p class="kicker">Gårdens invånare</p>
+      <h2>Våra djur <span class="example">exempeltexter</span></h2>
+      <p class="intro">Här presenterar vi alla som bor på gården. Välj en djurart för att möta varje individ.</p>
+      <ul class="animals">
+        <li><a class="animal" href="#ponnyer"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-ponny"/></svg></div><div><h3>Ponnyerna</h3><p>Lugna och vana vid barn. Det är de som bär de små ryttarna under öppet hus.</p><span class="more">Möt ponnyerna</span></div></a></li>
+        <li><a class="animal" href="#getter"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-get"/></svg></div><div><h3>Getterna</h3><p>Nyfikna, sociala och först fram till staketet. Älskar att bli kliade bakom hornen.</p><span class="more">Möt getterna</span></div></a></li>
+        <li><a class="animal" href="#kaniner"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-kanin"/></svg></div><div><h3>Kaninerna</h3><p>Mjuka och försiktiga. I klapphagen sitter man ner och låter dem komma till en.</p><span class="more">Möt kaninerna</span></div></a></li>
+        <li><a class="animal" href="#far"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-far"/></svg></div><div><h3>Fåren</h3><p>Håller ängen öppen åt blommor och fjärilar. På våren kommer lammen.</p><span class="more">Möt fåren</span></div></a></li>
+        <li><a class="animal" href="#hons"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-hona"/></svg></div><div><h3>Hönsen</h3><p>Går fritt på gårdsplanen och sprätter i rabatterna. Barnen får hjälpa till att leta ägg.</p><span class="more">Möt hönsen</span></div></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="open" id="oppet-hus">
+    <div class="wrap">
+      <p class="kicker">Våren 2027</p>
+      <h2>Öppet hus på gården</h2>
+      <p class="intro">Några helger i vår är alla välkomna in genom grinden. Kom som ni är, stanna så länge ni vill.</p>
+      <div class="open-grid">
+        <ul class="acts">
+          <li>
+            <div class="badge" aria-hidden="true"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M7 25V11a8 8 0 0116 0v14M7 25h4v-6M23 25h-4v-6"/></svg></div>
+            <div><h3>Ponnyridning</h3><p>En tur runt hagen på ponnyryggen. En vuxen går bredvid och vi leder ponnyn. Hjälm finns att låna.</p></div>
+          </li>
+          <li>
+            <div class="badge" aria-hidden="true"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"><path d="M3 11h24M3 20h24M7 6v20M15 6v20M23 6v20"/></svg></div>
+            <div><h3>Klapphage</h3><p>Gå in till getterna och kaninerna, klappa, mata och lär känna dem i lugn och ro.</p></div>
+          </li>
+          <li>
+            <div class="badge" aria-hidden="true"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l3.200 7 7.600.800-5.700 5.100 1.700 7.500L15 20.500 8.200 24.400l1.700-7.500-5.700-5.100 7.600-.800z"/></svg></div>
+            <div><h3>Barnaktiviteter</h3><p>Tipspromenad i naturen, pyssel och lekar på gårdsplanen. Passar även de minsta.</p></div>
+          </li>
+        </ul>
+        <aside class="dates" aria-labelledby="datum-rubrik">
+          <h3 id="datum-rubrik">Datum i vår</h3>
+          <ol>
+            <li><b>April</b><span>datum kommer</span></li>
+            <li><b>Maj</b><span>datum kommer</span></li>
+            <li><b>Juni</b><span>datum kommer</span></li>
+          </ol>
+          <p class="note">Datum och tider publiceras här så snart de är bestämda.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="praktiskt">
+    <div class="wrap">
+      <p class="kicker">Inför besöket</p>
+      <h2>Hitta hit och bra att veta <span class="example">exempel</span></h2>
+      <div class="info-grid">
+        <div>
+          <h3>Bra att veta</h3>
+          <ul>
+            <li>Klä er efter väder, gärna stövlar</li>
+            <li>Barn besöker gården med en vuxen</li>
+            <li>Tvätta händerna efter klapphagen</li>
+            <li>Lämna hunden hemma för djurens skull</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Hitta hit</h3>
+          <p>Gårdens adress och vägbeskrivning skrivs här. Parkering finns på anvisad plats vid infarten.</p>
+        </div>
+        <div>
+          <h3>Kontakt</h3>
+          <p>Frågor om gården eller öppet hus? Mejla oss på <b>hej@er-domän.se</b> eller ring <b>070-000 00 00</b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="species" id="ponnyer" hidden>
+  <div class="wall subhero">
+    <div class="wrap sub-grid">
+      <div>
+        <a class="back" href="#djuren">← Alla djur</a>
+        <h1>Ponnyerna</h1>
+        <p class="lead">Lugna, trygga och vana vid barn. Det är ponnyerna som bär de små ryttarna under öppet hus.</p>
+      </div>
+      <div class="door" aria-hidden="true"><svg viewBox="0 0 120 180"><use href="#door-top"/><g class="head"><use href="#a-ponny"/></g><use href="#door-bottom"/></svg></div>
+    </div>
+    <div class="grass" aria-hidden="true"></div>
+  </div>
+  <div class="wrap sub-body">
+    <p class="kicker">Individerna <span class="example">exempel</span></p>
+    <ul class="inds">
+        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-ponny"/></svg></div><div><h3>Bella</h3><p class="meta">Shetlandsponny · född 2012</p><p>Gårdens chef. Liten till växten men bestämmer det mesta i hagen. Står blickstilla när de minsta ska upp i sadeln.</p></div></li>
+        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-ponny"/></svg></div><div><h3>Sigge</h3><p class="meta">Gotlandsruss · född 2015</p><p>Nyfiken och matglad. Kommer travande så fort någon prasslar med en påse och älskar att bli ryktad.</p></div></li>
+    </ul>
+    <nav class="others" aria-label="Fler djur"><span>Fler djur:</span><a href="#getter">Getterna</a><a href="#kaniner">Kaninerna</a><a href="#far">Fåren</a><a href="#hons">Hönsen</a></nav>
+  </div>
+</section>
+
+<section class="species" id="getter" hidden>
+  <div class="wall subhero">
+    <div class="wrap sub-grid">
+      <div>
+        <a class="back" href="#djuren">← Alla djur</a>
+        <h1>Getterna</h1>
+        <p class="lead">Sociala, nyfikna och alltid först fram till staketet. Getterna möter ni i klapphagen.</p>
+      </div>
+      <div class="door" aria-hidden="true"><svg viewBox="0 0 120 180"><use href="#door-top"/><g class="head"><use href="#a-get"/></g><use href="#door-bottom"/></svg></div>
+    </div>
+    <div class="grass" aria-hidden="true"></div>
+  </div>
+  <div class="wrap sub-body">
+    <p class="kicker">Individerna <span class="example">exempel</span></p>
+    <ul class="inds">
+        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-get"/></svg></div><div><h3>Majken</h3><p class="meta">Dvärgget · född 2019</p><p>Flockens ledare. Klättrar på allt som går att klättra på och gärna på sådant som inte går.</p></div></li>
+        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-get"/></svg></div><div><h3>Greta</h3><p class="meta">Dvärgget · född 2021</p><p>Kelsjuk och pratglad. Ställer sig bredvid och väntar tills någon kliar henne bakom hornen.</p></div></li>
+        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-get"/></svg></div><div><h3>Bosse</h3><p class="meta">Dvärgget · född 2022</p><p>Yngst och busigast. Smakar gärna på skosnören, jackfickor och kartor.</p></div></li>
+    </ul>
+    <nav class="others" aria-label="Fler djur"><span>Fler djur:</span><a href="#ponnyer">Ponnyerna</a><a href="#kaniner">Kaninerna</a><a href="#far">Fåren</a><a href="#hons">Hönsen</a></nav>
+  </div>
+</section>
+
+<section class="species" id="kaniner" hidden>
+  <div class="wall subhero">
+    <div class="wrap sub-grid">
+      <div>
+        <a class="back" href="#djuren">← Alla djur</a>
+        <h1>Kaninerna</h1>
+        <p class="lead">Mjuka och försiktiga. Sitt ner i klapphagen och låt dem komma fram i sin egen takt.</p>
+      </div>
+      <div class="door" aria-hidden="true"><svg viewBox="0 0 120 180"><use href="#door-top"/><g class="head"><use href="#a-kanin"/></g><use href="#door-bottom"/></svg></div>
+    </div>
+    <div class="grass" aria-hidden="true"></div>
+  </div>
+  <div class="wrap sub-body">
+    <p class="kicker">Individerna <span class="example">exempel</span></p>
+    <ul class="inds">
+        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-kanin"/></svg></div><div><h3>Stampe</h3><p class="meta">Fransk vädur · född 2023</p><p>Stor, lugn och trygg i knät. Stampar med baktassen när maten dröjer.</p></div></li>
+        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-kanin"/></svg></div><div><h3>Snövit</h3><p class="meta">Dvärgkanin · född 2022</p><p>Helvit och lite blyg i början. Blir modig av en maskrosblad.</p></div></li>
+        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-kanin"/></svg></div><div><h3>Pricken</h3><p class="meta">Dvärgkanin · född 2024</p><p>Snabbast på gården. Gör glädjeskutt över hela hagen på morgonen.</p></div></li>
+    </ul>
+    <nav class="others" aria-label="Fler djur"><span>Fler djur:</span><a href="#ponnyer">Ponnyerna</a><a href="#getter">Getterna</a><a href="#far">Fåren</a><a href="#hons">Hönsen</a></nav>
+  </div>
+</section>
+
+<section class="species" id="far" hidden>
+  <div class="wall subhero">
+    <div class="wrap sub-grid">
+      <div>
+        <a class="back" href="#djuren">← Alla djur</a>
+        <h1>Fåren</h1>
+        <p class="lead">Fåren håller ängen öppen åt blommor och fjärilar. På våren kommer lammen.</p>
+      </div>
+      <div class="door" aria-hidden="true"><svg viewBox="0 0 120 180"><use href="#door-top"/><g class="head"><use href="#a-far"/></g><use href="#door-bottom"/></svg></div>
+    </div>
+    <div class="grass" aria-hidden="true"></div>
+  </div>
+  <div class="wrap sub-body">
+    <p class="kicker">Individerna <span class="example">exempel</span></p>
+    <ul class="inds">
+        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-far"/></svg></div><div><h3>Ulla</h3><p class="meta">Gotlandsfår · född 2018</p><p>Äldst och klokast. Vet precis var det godaste gräset växer och visar gärna de andra dit.</p></div></li>
+        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-far"/></svg></div><div><h3>Molly</h3><p class="meta">Gotlandsfår · född 2020</p><p>Tam som en hund. Följer efter den som bär hinken, vart den än går.</p></div></li>
+    </ul>
+    <nav class="others" aria-label="Fler djur"><span>Fler djur:</span><a href="#ponnyer">Ponnyerna</a><a href="#getter">Getterna</a><a href="#kaniner">Kaninerna</a><a href="#hons">Hönsen</a></nav>
+  </div>
+</section>
+
+<section class="species" id="hons" hidden>
+  <div class="wall subhero">
+    <div class="wrap sub-grid">
+      <div>
+        <a class="back" href="#djuren">← Alla djur</a>
+        <h1>Hönsen</h1>
+        <p class="lead">Hönsen går fritt på gårdsplanen. Under öppet hus får barnen hjälpa till att leta ägg.</p>
+      </div>
+      <div class="door" aria-hidden="true"><svg viewBox="0 0 120 180"><use href="#door-top"/><g class="head"><use href="#a-hona"/></g><use href="#door-bottom"/></svg></div>
+    </div>
+    <div class="grass" aria-hidden="true"></div>
+  </div>
+  <div class="wrap sub-body">
+    <p class="kicker">Individerna <span class="example">exempel</span></p>
+    <ul class="inds">
+        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-hona"/></svg></div><div><h3>Agda</h3><p class="meta">Hedemorahöna · född 2022</p><p>Lägger ägg på de mest oväntade ställen. Senast i en skottkärra.</p></div></li>
+        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-hona"/></svg></div><div><h3>Doris</h3><p class="meta">Skånsk blommehöna · född 2023</p><p>Sällskaplig och orädd. Hoppar gärna upp på bänken bredvid den som fikar.</p></div></li>
+        <li class="ind"><div class="pic"><svg viewBox="12 14 96 96" aria-hidden="true"><use href="#a-hona"/></svg></div><div><h3>Gustav</h3><p class="meta">Tupp · född 2022</p><p>Håller ordning på flocken och väcker gården. Tar sitt jobb på stort allvar.</p></div></li>
+    </ul>
+    <nav class="others" aria-label="Fler djur"><span>Fler djur:</span><a href="#ponnyer">Ponnyerna</a><a href="#getter">Getterna</a><a href="#kaniner">Kaninerna</a><a href="#far">Fåren</a></nav>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><b>WLs djur &amp; natur</b><span>En liten gård med stora personligheter</span></div>
+</footer>
+
+<script>
+// Varje djurart är en egen vy som väljs med adressen, t.ex. #ponnyer
+const SPECIES = ['ponnyer', 'getter', 'kaniner', 'far', 'hons'];
+function route() {
+  const h = location.hash.slice(1);
+  const sub = SPECIES.includes(h);
+  document.body.classList.toggle('sub', sub);
+  for (const id of ['hero', 'hero-grass', 'home']) document.getElementById(id).hidden = sub;
+  for (const id of SPECIES) document.getElementById(id).hidden = id !== h;
+  if (sub) scrollTo(0, 0);
+  else if (h && h !== 'top') document.getElementById(h)?.scrollIntoView();
+}
+addEventListener('hashchange', route);
+route();
+</script>
+
+</body>
+</html>
